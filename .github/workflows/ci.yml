@@ -1,0 +1,24 @@
+name: Integracion Continua (CI)
+
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest 
+    steps:
+      
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Validar archivos
+        run: |
+          echo "Verificando estructura del proyecto..."
+          if [ -f "index.html" ] && [ -f "styles.css" ] && [ -f "script.js" ]; then
+            echo "Todos los archivos requeridos están presentes. CI Exitoso."
+          else
+            echo "Faltan archivos esenciales."
+            exit 1
+          fi
